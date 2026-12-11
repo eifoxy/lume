@@ -229,7 +229,7 @@ const fishDefs = [
   { m: "yellowtang", len: 1.7, c: [-3, 4.0, -2], a: [4.4, 0.7, 1.6], w: 0.36, p: 4.0 },
   { m: "butterflyfish", len: 1.4, c: [3, 3.5, -3], a: [5.5, 0.8, 1.5], w: 0.27, p: 1.0 },
   { m: "clownfish", len: 1.0, c: [-1, 2.2, 1], a: [4.0, 0.5, 2.0], w: -0.41, p: 5.2 }
-].slice(0, small ? 3 : 5);
+].slice(0, small ? 3 : 5).map(d => small ? { ...d, len: d.len * 0.62, c: [d.c[0], d.c[1], d.c[2] - 3], a: [d.a[0], d.a[1], d.a[2] * 0.5] } : d);
 const fishes = [];
 const mixers = [];
 const cache = {};
