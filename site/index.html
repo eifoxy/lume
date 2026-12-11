@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lume | Editor de iluminação para aquários</title>
+<meta name="description" content="Lume: app gratuito e de código aberto para programar controladoras de LED de aquário compatíveis com TC420 e Pled V2.2. Windows e Android.">
+<meta name="theme-color" content="#06100f">
+<meta property="og:title" content="Lume | Um dia de luz, do amanhecer ao anoitecer">
+<meta property="og:description" content="Editor gratuito e de código aberto para controladoras de LED de aquário. Windows e Android.">
+<meta property="og:image" content="img/recife-dia.jpg">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18M3 16l5-6 4 3 7-9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 3v3M4.6 7.6l2 2M19.4 7.6l-2 2M3 18h18M7 18a5 5 0 0110 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0119 0M6 12.5a9 9 0 0112 0M9.5 16a4 4 0 015 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2M14 18h2M18 18h2v2h-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
+<div class="hud" aria-hidden="true"><span class="hud-time" id="hudTime">10:00</span><span class="hud-lab">A luz acompanha a rolagem</span></div>
+
+<header class="nav-wrap">
+  <nav class="nav">
+    <a class="brand" href="#top" aria-label="Lume, início"><span class="mark"></span><span>lume</span></a>
+    <div class="nav-links">
+      <a href="#recursos">Recursos</a>
+      <a href="#demo">Demonstração</a>
+      <a href="#telas">Telas</a>
+      <a href="#faq">Dúvidas</a>
+    </div>
+    <a class="nav-cta" href="#baixar">Baixar</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-center">
+    <span class="pill"><span class="dot"></span>Prévia em desenvolvimento</span>
+    <h1>Um dia de luz.<br><span class="grad">Do amanhecer<br>ao anoitecer.</span></h1>
+    <p class="lead">O editor de iluminação para controladoras de LED de aquário compatíveis com TC420 e Pled V2.2. Gratuito, aberto e sem conta.</p>
+    <div class="cta-row">
+      <a class="btn solid" href="#baixar">Baixar o Lume <svg class="ic"><use href="#i-down"/></svg></a>
+      <a class="btn ghost" href="https://github.com/eifoxy/lume">Ver código <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <ul class="meta">
+      <li>Windows</li><li>Android</li><li>PT, EN, ES</li><li>Licença MIT</li>
+    </ul>
+  </div>
+  <a class="scroll-hint" href="#recursos" aria-label="Role para ver mais"><span></span></a>
+</section>
+
+<!-- FAIXA -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>TC420</span><span>Pled V2.2</span><span>Cinco canais</span><span>48 horários por dia</span><span>Wi-Fi local</span><span>USB no Windows</span><span>Sem nuvem</span><span>Código aberto</span>
+    <span>TC420</span><span>Pled V2.2</span><span>Cinco canais</span><span>48 horários por dia</span><span>Wi-Fi local</span><span>USB no Windows</span><span>Sem nuvem</span><span>Código aberto</span>
+  </div>
+</div>
+
+<!-- NUMEROS -->
+<section class="stats">
+  <div class="wrap stats-grid">
+    <div class="reveal"><b data-count="5">0</b><span>canais de luz</span></div>
+    <div class="reveal"><b data-count="48">0</b><span>horários por dia</span></div>
+    <div class="reveal"><b data-count="16">0</b><span>perfis na memória</span></div>
+    <div class="reveal"><b data-count="0">0</b><span>contas necessárias</span></div>
+  </div>
+</section>
+
+<!-- RECURSOS -->
+<section id="recursos" class="block">
+  <div class="wrap">
+    <p class="eyebrow reveal">Recursos</p>
+    <h2 class="reveal">Controle total da luz,<br><span class="grad">sem complicar.</span></h2>
+    <div class="bento">
+      <article class="tile big reveal">
+        <svg class="ic xl"><use href="#i-chart"/></svg>
+        <h3>Curvas de cinco canais</h3>
+        <p>Intensidade de 0 a 100% em 48 horários por dia, com interpolação entre os pontos, inclusive na virada da meia-noite. No Windows, você desenha a curva com o mouse.</p>
+        <div class="mini-curves" aria-hidden="true">
+          <svg viewBox="0 0 400 90" preserveAspectRatio="none">
+            <path d="M0 80C60 80 70 20 140 20S230 20 270 50 340 80 400 80" stroke="#5ea8ff"/>
+            <path d="M0 80C90 80 110 12 190 12S280 80 400 80" stroke="#f2f4ec"/>
+            <path d="M0 80C70 80 100 36 170 36S260 36 300 60 370 80 400 80" stroke="#a58bff"/>
+          </svg>
+        </div>
+      </article>
+      <article class="tile reveal">
+        <svg class="ic xl"><use href="#i-sun"/></svg>
+        <h3>Ciclo suave</h3>
+        <p>Gere amanhecer, pico e anoitecer escolhendo horários, rampas e intensidades máximas.</p>
+      </article>
+      <article class="tile reveal">
+        <svg class="ic xl"><use href="#i-wifi"/></svg>
+        <h3>Wi-Fi na rede local</h3>
+        <p>Descoberta automática, busca por IP, configuração do roteador e sincronização do relógio.</p>
+      </article>
+      <article class="tile reveal">
+        <svg class="ic xl"><use href="#i-folder"/></svg>
+        <h3>Perfis e backup</h3>
+        <p>Crie, duplique e desfaça. Importe bibliotecas JSON e arquivos .lmf do Pled V2.2.</p>
+      </article>
+      <article class="tile reveal">
+        <svg class="ic xl"><use href="#i-qr"/></svg>
+        <h3>Do PC ao celular por QR</h3>
+        <p>Envie um perfil ou a biblioteca inteira, sem internet e sem cabo.</p>
+      </article>
+      <article class="tile wide reveal">
+        <svg class="ic xl"><use href="#i-lock"/></svg>
+        <h3>Sem conta e sem nuvem</h3>
+        <p>Tudo funciona offline. A conversa com o aparelho usa só a sua rede local, ou USB no Windows. Seus perfis ficam no seu dispositivo, com gravação atômica e cópia antes de cada envio.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" class="block demo-sec">
+  <div class="wrap">
+    <p class="eyebrow reveal">Demonstração</p>
+    <h2 class="reveal">O recife acompanha<br><span class="grad">o relógio.</span></h2>
+    <p class="sub reveal">Arraste o horário e veja os cinco canais abrirem os corais. É a mesma ideia do recife animado do aplicativo.</p>
+
+    <div class="demo reveal" id="demoBox">
+      <svg id="reef" viewBox="0 0 1000 320" role="img" aria-label="Aquário simulado com cinco feixes de luz e corais">
+        <defs>
+          <linearGradient id="water" x2="0" y2="1"><stop offset="0" stop-color="#1c3b4b"/><stop offset="1" stop-color="#07131a"/></linearGradient>
+          <linearGradient id="fishbody" x2="0" y2="1"><stop offset="0" stop-color="#ffb451"/><stop offset="1" stop-color="#f07538"/></linearGradient>
+          <linearGradient id="fade" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <mask id="fademask"><rect width="1000" height="320" fill="url(#fade)"/></mask>
+          <clipPath id="tank"><rect x="0" y="0" width="1000" height="320" rx="22"/></clipPath>
+
+<linearGradient id="sand" x2="0" y2="1"><stop offset="0" stop-color="#1d4350"/><stop offset="1" stop-color="#0d242d"/></linearGradient>
+<radialGradient id="tipP"><stop offset="0" stop-color="#fff2f7"/><stop offset=".55" stop-color="#ffb3cf"/><stop offset="1" stop-color="#e46a99"/></radialGradient>
+<radialGradient id="tipB"><stop offset="0" stop-color="#f3f7ff"/><stop offset=".55" stop-color="#a9c2ff"/><stop offset="1" stop-color="#5b7de0"/></radialGradient>
+<radialGradient id="brainShade" cx=".35" cy=".25" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#1b0f4d" stop-opacity=".35"/></radialGradient>
+<linearGradient id="brainG" x2="0" y2="1"><stop offset="0" stop-color="#c9b6ff"/><stop offset=".55" stop-color="#8f78e6"/><stop offset="1" stop-color="#5a46b0"/></linearGradient>
+<linearGradient id="tubeG" x2="1" y2="0"><stop offset="0" stop-color="#b8512a"/><stop offset=".45" stop-color="#f0966b"/><stop offset="1" stop-color="#c25f36"/></linearGradient>
+<linearGradient id="anemG" x2="0" y2="1"><stop offset="0" stop-color="#e5ecff"/><stop offset="1" stop-color="#6f90ee"/></linearGradient>
+<linearGradient id="clownBody" x2="0" y2="1"><stop offset="0" stop-color="#ffa347"/><stop offset=".6" stop-color="#f26f1d"/><stop offset="1" stop-color="#d9531a"/></linearGradient>
+<linearGradient id="clownFin" x2="1" y2="0"><stop offset="0" stop-color="#f26f1d"/><stop offset="1" stop-color="#ffb066"/></linearGradient>
+<linearGradient id="tangBody" x2="0" y2="1"><stop offset="0" stop-color="#4d8bff"/><stop offset=".6" stop-color="#2a56d6"/><stop offset="1" stop-color="#1b358f"/></linearGradient>
+<clipPath id="clownClip"><path d="M-26 0C-24 -12 -10 -17 6 -16C20 -15 30 -8 32 0C30 8 20 15 6 16C-10 17 -24 12 -26 0Z"/></clipPath>
+<clipPath id="tangClip"><path d="M-26 0C-22 -17 0 -23 14 -14C24 -9 31 -2 31 0C31 2 24 9 14 14C0 23 -22 17 -26 0Z"/></clipPath>
+<g id="clown">
+  <g><path d="M-24 0C-33 -9 -41 -17 -47 -13C-43 -5 -43 5 -47 13C-41 17 -33 9 -24 0Z" fill="url(#clownFin)" stroke="#1b1410" stroke-width="1.7" stroke-linejoin="round"/>
+    <animateTransform attributeName="transform" type="rotate" values="-9 -24 0;9 -24 0;-9 -24 0" dur=".55s" repeatCount="indefinite"/></g>
+  <path d="M-8 -14C-2 -26 14 -26 20 -12C11 -15 2 -15 -8 -14Z" fill="url(#clownFin)" stroke="#1b1410" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M-26 0C-24 -12 -10 -17 6 -16C20 -15 30 -8 32 0C30 8 20 15 6 16C-10 17 -24 12 -26 0Z" fill="url(#clownBody)" stroke="#1b1410" stroke-width="1.9" stroke-linejoin="round"/>
+  <g clip-path="url(#clownClip)">
+    <path d="M-22 -18Q-18 0 -22 18L-17 18Q-13 0 -17 -18Z" fill="#fff" stroke="#1b1410" stroke-width="1.1"/>
+    <path d="M-5 -18Q2 0 -5 18L6 18Q13 0 6 -18Z" fill="#fff" stroke="#1b1410" stroke-width="1.1"/>
+    <path d="M17 -17Q22 0 17 17L22 17Q27 0 22 -17Z" fill="#fff" stroke="#1b1410" stroke-width="1.1"/>
+    <path d="M-20 -12C-6 -18 12 -18 26 -9" fill="none" stroke="#fff" stroke-width="3" opacity=".28" stroke-linecap="round"/>
+  </g>
+  <path d="M9 5C3 14 -4 16 -7 12C-2 10 4 8 9 5Z" fill="url(#clownFin)" stroke="#1b1410" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="24.5" cy="-3.5" r="3.4" fill="#fff" stroke="#1b1410" stroke-width="1.2"/><circle cx="25.4" cy="-3.3" r="1.9" fill="#111"/><circle cx="26" cy="-4.1" r=".7" fill="#fff"/>
+  <path d="M32 1.5Q29.5 3.2 27 2.4" fill="none" stroke="#1b1410" stroke-width="1.2" stroke-linecap="round"/>
+</g>
+<g id="tang">
+  <g><path d="M-24 0C-32 -12 -38 -18 -44 -16C-40 -6 -40 6 -44 16C-38 18 -32 12 -24 0Z" fill="#ffd23a" stroke="#14213f" stroke-width="1.6" stroke-linejoin="round"/>
+    <animateTransform attributeName="transform" type="rotate" values="-8 -24 0;8 -24 0;-8 -24 0" dur=".6s" repeatCount="indefinite"/></g>
+  <path d="M-14 -17C-4 -30 14 -28 22 -13C12 -15 -2 -15 -14 -17Z" fill="#1c3a9e" stroke="#14213f" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M-12 17C-4 29 12 27 20 13C10 15 -2 15 -12 17Z" fill="#1c3a9e" stroke="#14213f" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M-26 0C-22 -17 0 -23 14 -14C24 -9 31 -2 31 0C31 2 24 9 14 14C0 23 -22 17 -26 0Z" fill="url(#tangBody)" stroke="#14213f" stroke-width="1.8" stroke-linejoin="round"/>
+  <g clip-path="url(#tangClip)"><path d="M-22 -2C-8 -14 8 -12 20 -2C8 -6 -8 -6 -22 4Z" fill="#0c1a52" opacity=".85"/><path d="M-14 -14Q-4 0 -14 14" fill="none" stroke="#7fb0ff" stroke-width="1.6" opacity=".6"/></g>
+  <circle cx="22" cy="-4" r="3.2" fill="#fff" stroke="#14213f" stroke-width="1.1"/><circle cx="22.9" cy="-3.8" r="1.8" fill="#111"/>
+  <path d="M31 .5Q28 2.4 25.6 1.6" fill="none" stroke="#14213f" stroke-width="1.1" stroke-linecap="round"/>
+</g>
+
+        </defs>
+        <rect width="1000" height="320" rx="22" fill="url(#water)"/>
+        <g clip-path="url(#tank)">
+          <g mask="url(#fademask)">
+            <path class="beam" d="M91 0H109L225 320H-25Z" fill="#5ea8ff"/>
+            <path class="beam" d="M291 0H309L425 320H175Z" fill="#f2f4ec"/>
+            <path class="beam" d="M491 0H509L625 320H375Z" fill="#a58bff"/>
+            <path class="beam" d="M691 0H709L825 320H575Z" fill="#ffbd5e"/>
+            <path class="beam" d="M891 0H909L1025 320H775Z" fill="#6ff0c8"/>
+          </g>
+<path d="M0 288Q90 253 170 273Q240 236 310 276Q390 248 460 276Q550 232 625 269Q720 230 800 276Q885 252 1000 289V320H0Z" fill="url(#sand)"/>
+<path d="M0 296Q150 284 330 295Q560 283 760 294Q900 288 1000 296V320H0Z" fill="#0b212a" opacity=".7"/>
+<ellipse cx="238" cy="296" rx="26" ry="9" fill="#10303a"/><ellipse cx="780" cy="298" rx="32" ry="10" fill="#123540"/><ellipse cx="410" cy="300" rx="18" ry="6" fill="#0f2c36"/>
+<g style="--k:1"><g><path d="M36 300Q50 288 36 276Q22 264 36 252Q50 240 36 228Q22 216 36 204Q50 192 36 180" fill="none" stroke="#2f7f5f" stroke-width="5" stroke-linecap="round" opacity=".8"/><animateTransform attributeName="transform" type="rotate" values="-2.5 36 300;2.5 36 300;-2.5 36 300" dur="6.5s" repeatCount="indefinite"/></g><g><path d="M52 300Q66 291.2 52 282.4Q38 273.6 52 264.8Q66 256 52 247.2Q38 238.4 52 229.6Q66 220.8 52 212" fill="none" stroke="#3a9470" stroke-width="5" stroke-linecap="round" opacity=".8"/><animateTransform attributeName="transform" type="rotate" values="-2.5 52 300;2.5 52 300;-2.5 52 300" dur="5.2s" repeatCount="indefinite"/></g><g><path d="M962 300Q976 287.2 962 274.4Q948 261.6 962 248.8Q976 236 962 223.2Q948 210.4 962 197.6Q976 184.8 962 172" fill="none" stroke="#2f7f5f" stroke-width="5" stroke-linecap="round" opacity=".8"/><animateTransform attributeName="transform" type="rotate" values="-2.5 962 300;2.5 962 300;-2.5 962 300" dur="7.1s" repeatCount="indefinite"/></g><g><path d="M978 300Q992 291.6 978 283.2Q964 274.8 978 266.4Q992 258 978 249.6Q964 241.2 978 232.8Q992 224.4 978 216" fill="none" stroke="#3a9470" stroke-width="5" stroke-linecap="round" opacity=".8"/><animateTransform attributeName="transform" type="rotate" values="-2.5 978 300;2.5 978 300;-2.5 978 300" dur="5.8s" repeatCount="indefinite"/></g></g>
+<g class="coral" style="transform-origin:100px 290px"><g fill="none" stroke-linecap="round"><g class="sway" data-d="5.4"><path d="M100 292Q96.9 270.2 95.4 252.3" stroke="#b8446f" stroke-width="11"/><path d="M95.4 252.3Q101.9 236.7 107.7 224.1" stroke="#b8446f" stroke-width="7.5"/><path d="M107.7 224.1Q117.8 217.9 125.3 211.7" stroke="#b8446f" stroke-width="5.1"/><path d="M107.7 224.1Q105.3 213.7 105.3 204.8" stroke="#b8446f" stroke-width="5.1"/><path d="M95.4 252.3Q86.2 238.6 76.3 229.1" stroke="#b8446f" stroke-width="7.5"/><path d="M76.3 229.1Q75.6 217.9 75.5 208.6" stroke="#b8446f" stroke-width="5.1"/><path d="M76.3 229.1Q65.2 224.8 55.7 222.5" stroke="#b8446f" stroke-width="5.1"/><path d="M100 292Q105.3 267.3 102 246" stroke="#b8446f" stroke-width="11"/><path d="M102 246Q114 235.8 120 223.6" stroke="#b8446f" stroke-width="7.5"/><path d="M120 223.6Q130.4 221.2 138.6 218.4" stroke="#b8446f" stroke-width="5.1"/><path d="M120 223.6Q123.9 213.9 128.9 206.9" stroke="#b8446f" stroke-width="5.1"/><path d="M102 246Q98.5 230.4 93.4 218.2" stroke="#b8446f" stroke-width="7.5"/><path d="M93.4 218.2Q96 206 94.3 195.5" stroke="#b8446f" stroke-width="5.1"/><path d="M93.4 218.2Q90.5 207.8 90.8 198.8" stroke="#b8446f" stroke-width="5.1"/><path d="M93.4 218.2Q86.7 210.6 79.5 206.1" stroke="#b8446f" stroke-width="5.1"/><path d="M100 292Q89.9 277.6 83 264.9" stroke="#b8446f" stroke-width="9"/><path d="M83 264.9Q81.3 253 75 244.6" stroke="#b8446f" stroke-width="6.1"/><path d="M75 244.6Q79.2 236.4 85.8 231.8" stroke="#b8446f" stroke-width="4.2"/><path d="M75 244.6Q69.6 237.7 65.7 231.6" stroke="#b8446f" stroke-width="4.2"/><path d="M83 264.9Q72.4 260.5 63.1 258.6" stroke="#b8446f" stroke-width="6.1"/><path d="M63.1 258.6Q59.2 251.9 53.4 248.4" stroke="#b8446f" stroke-width="4.2"/><path d="M63.1 258.6Q56.2 256.2 51.1 252.7" stroke="#b8446f" stroke-width="4.2"/><path d="M63.1 258.6Q55.9 259 50.2 261.3" stroke="#b8446f" stroke-width="4.2"/><path d="M100 292Q110.7 276.7 123.7 267.6" stroke="#b8446f" stroke-width="9"/><path d="M123.7 267.6Q135.5 262.3 146.4 261.4" stroke="#b8446f" stroke-width="6.1"/><path d="M146.4 261.4Q155.1 262.7 162.1 264.5" stroke="#b8446f" stroke-width="4.2"/><path d="M146.4 261.4Q150.1 254.3 150.6 247.4" stroke="#b8446f" stroke-width="4.2"/><path d="M123.7 267.6Q123 254.3 116.5 244.4" stroke="#b8446f" stroke-width="6.1"/><path d="M116.5 244.4Q121.4 236.7 122.8 229.1" stroke="#b8446f" stroke-width="4.2"/><path d="M116.5 244.4Q111.4 237.6 104.6 234.6" stroke="#b8446f" stroke-width="4.2"/><path d="M98.7 292Q95.6 270.2 94.1 252.3" stroke="#f08fb5" stroke-width="4.6" opacity=".85"/><path d="M94.5 252.3Q101 236.7 106.8 224.1" stroke="#f08fb5" stroke-width="3.1" opacity=".85"/><path d="M107.1 224.1Q117.2 217.9 124.7 211.7" stroke="#f08fb5" stroke-width="2.1" opacity=".85"/><path d="M107.1 224.1Q104.7 213.7 104.6 204.8" stroke="#f08fb5" stroke-width="2.1" opacity=".85"/><path d="M94.5 252.3Q85.3 238.6 75.4 229.1" stroke="#f08fb5" stroke-width="3.1" opacity=".85"/><path d="M75.7 229.1Q75 217.9 74.9 208.6" stroke="#f08fb5" stroke-width="2.1" opacity=".85"/><path d="M75.7 229.1Q64.6 224.8 55.1 222.5" stroke="#f08fb5" stroke-width="2.1" opacity=".85"/><path d="M98.7 292Q103.9 267.3 100.7 246" stroke="#f08fb5" stroke-width="4.6" opacity=".85"/><path d="M101.1 246Q113.1 235.8 119.1 223.6" stroke="#f08fb5" stroke-width="3.1" opacity=".85"/><path d="M119.4 223.6Q129.7 221.2 138 218.4" stroke="#f08fb5" stroke-width="2.1" opacity=".85"/><path d="M119.4 223.6Q123.3 213.9 128.3 206.9" stroke="#f08fb5" stroke-width="2.1" opacity=".85"/><path d="M101.1 246Q97.6 230.4 92.5 218.2" stroke="#f08fb5" stroke-width="3.1" opacity=".85"/><path d="M92.8 218.2Q95.4 206 93.7 195.5" stroke="#f08fb5" stroke-width="2.1" opacity=".85"/><path d="M92.8 218.2Q89.9 207.8 90.2 198.8" stroke="#f08fb5" stroke-width="2.1" opacity=".85"/><path d="M92.8 218.2Q86.1 210.6 78.9 206.1" stroke="#f08fb5" stroke-width="2.1" opacity=".85"/><path d="M98.9 292Q88.8 277.6 81.9 264.9" stroke="#f08fb5" stroke-width="3.8" opacity=".85"/><path d="M82.2 264.9Q80.5 253 74.3 244.6" stroke="#f08fb5" stroke-width="2.6" opacity=".85"/><path d="M74.5 244.6Q78.7 236.4 85.3 231.8" stroke="#f08fb5" stroke-width="1.7" opacity=".85"/><path d="M74.5 244.6Q69.1 237.7 65.2 231.6" stroke="#f08fb5" stroke-width="1.7" opacity=".85"/><path d="M82.2 264.9Q71.6 260.5 62.4 258.6" stroke="#f08fb5" stroke-width="2.6" opacity=".85"/><path d="M62.6 258.6Q58.7 251.9 52.9 248.4" stroke="#f08fb5" stroke-width="1.7" opacity=".85"/><path d="M62.6 258.6Q55.7 256.2 50.6 252.7" stroke="#f08fb5" stroke-width="1.7" opacity=".85"/><path d="M62.6 258.6Q55.4 259 49.7 261.3" stroke="#f08fb5" stroke-width="1.7" opacity=".85"/><path d="M98.9 292Q109.6 276.7 122.6 267.6" stroke="#f08fb5" stroke-width="3.8" opacity=".85"/><path d="M123 267.6Q134.8 262.3 145.6 261.4" stroke="#f08fb5" stroke-width="2.6" opacity=".85"/><path d="M145.9 261.4Q154.6 262.7 161.6 264.5" stroke="#f08fb5" stroke-width="1.7" opacity=".85"/><path d="M145.9 261.4Q149.6 254.3 150.1 247.4" stroke="#f08fb5" stroke-width="1.7" opacity=".85"/><path d="M123 267.6Q122.3 254.3 115.8 244.4" stroke="#f08fb5" stroke-width="2.6" opacity=".85"/><path d="M116 244.4Q120.9 236.7 122.3 229.1" stroke="#f08fb5" stroke-width="1.7" opacity=".85"/><path d="M116 244.4Q110.9 237.6 104.1 234.6" stroke="#f08fb5" stroke-width="1.7" opacity=".85"/><circle cx="125.3" cy="211.7" r="4.1" fill="url(#tipP)" stroke="none"/><circle cx="105.3" cy="204.8" r="4.1" fill="url(#tipP)" stroke="none"/><circle cx="75.5" cy="208.6" r="4.1" fill="url(#tipP)" stroke="none"/><circle cx="55.7" cy="222.5" r="4.1" fill="url(#tipP)" stroke="none"/><circle cx="138.6" cy="218.4" r="4.1" fill="url(#tipP)" stroke="none"/><circle cx="128.9" cy="206.9" r="4.1" fill="url(#tipP)" stroke="none"/><circle cx="94.3" cy="195.5" r="4.1" fill="url(#tipP)" stroke="none"/><circle cx="90.8" cy="198.8" r="4.1" fill="url(#tipP)" stroke="none"/><circle cx="79.5" cy="206.1" r="4.1" fill="url(#tipP)" stroke="none"/><circle cx="85.8" cy="231.8" r="3.3" fill="url(#tipP)" stroke="none"/><circle cx="65.7" cy="231.6" r="3.3" fill="url(#tipP)" stroke="none"/><circle cx="53.4" cy="248.4" r="3.3" fill="url(#tipP)" stroke="none"/><circle cx="51.1" cy="252.7" r="3.3" fill="url(#tipP)" stroke="none"/><circle cx="50.2" cy="261.3" r="3.3" fill="url(#tipP)" stroke="none"/><circle cx="162.1" cy="264.5" r="3.3" fill="url(#tipP)" stroke="none"/><circle cx="150.6" cy="247.4" r="3.3" fill="url(#tipP)" stroke="none"/><circle cx="122.8" cy="229.1" r="3.3" fill="url(#tipP)" stroke="none"/><circle cx="104.6" cy="234.6" r="3.3" fill="url(#tipP)" stroke="none"/></g></g></g>
+<g class="coral" style="transform-origin:300px 290px"><g class="sway" data-d="9"><clipPath id="brainClip"><path d="M256 290C256 238 344 238 344 290Z"/></clipPath><ellipse cx="300" cy="291" rx="50" ry="6" fill="#0a1a21" opacity=".6"/><path d="M256 290C256 238 344 238 344 290Z" fill="url(#brainG)"/><g clip-path="url(#brainClip)" fill="none" stroke-linecap="round"><path d="M250 286Q254.6 289.6 259.1 286Q263.7 282.4 268.2 286Q272.8 289.6 277.3 286Q281.9 282.4 286.4 286Q291 289.6 295.5 286Q300 282.4 304.5 286Q309.1 289.6 313.6 286Q318.2 282.4 322.7 286Q327.3 289.6 331.8 286Q336.4 282.4 340.9 286Q345.5 289.6 350 286" stroke="#4a3996" stroke-width="2.1" opacity=".65"/><path d="M250 280.4Q254.6 284 259.1 280.4Q263.7 276.8 268.2 280.4Q272.8 284 277.3 280.4Q281.9 276.8 286.4 280.4Q291 284 295.5 280.4Q300 276.8 304.5 280.4Q309.1 284 313.6 280.4Q318.2 276.8 322.7 280.4Q327.3 284 331.8 280.4Q336.4 276.8 340.9 280.4Q345.5 284 350 280.4" stroke="#4a3996" stroke-width="2.1" opacity=".65"/><path d="M250 274.8Q254.6 278.4 259.1 274.8Q263.7 271.2 268.2 274.8Q272.8 278.4 277.3 274.8Q281.9 271.2 286.4 274.8Q291 278.4 295.5 274.8Q300 271.2 304.5 274.8Q309.1 278.4 313.6 274.8Q318.2 271.2 322.7 274.8Q327.3 278.4 331.8 274.8Q336.4 271.2 340.9 274.8Q345.5 278.4 350 274.8" stroke="#4a3996" stroke-width="2.1" opacity=".65"/><path d="M250 269.2Q254.6 272.8 259.1 269.2Q263.7 265.6 268.2 269.2Q272.8 272.8 277.3 269.2Q281.9 265.6 286.4 269.2Q291 272.8 295.5 269.2Q300 265.6 304.5 269.2Q309.1 272.8 313.6 269.2Q318.2 265.6 322.7 269.2Q327.3 272.8 331.8 269.2Q336.4 265.6 340.9 269.2Q345.5 272.8 350 269.2" stroke="#4a3996" stroke-width="2.1" opacity=".65"/><path d="M250 263.6Q254.6 267.2 259.1 263.6Q263.7 260 268.2 263.6Q272.8 267.2 277.3 263.6Q281.9 260 286.4 263.6Q291 267.2 295.5 263.6Q300 260 304.5 263.6Q309.1 267.2 313.6 263.6Q318.2 260 322.7 263.6Q327.3 267.2 331.8 263.6Q336.4 260 340.9 263.6Q345.5 267.2 350 263.6" stroke="#4a3996" stroke-width="2.1" opacity=".65"/><path d="M250 258Q254.6 261.6 259.1 258Q263.7 254.4 268.2 258Q272.8 261.6 277.3 258Q281.9 254.4 286.4 258Q291 261.6 295.5 258Q300 254.4 304.5 258Q309.1 261.6 313.6 258Q318.2 254.4 322.7 258Q327.3 261.6 331.8 258Q336.4 254.4 340.9 258Q345.5 261.6 350 258" stroke="#4a3996" stroke-width="2.1" opacity=".65"/><path d="M250 252.4Q254.6 256 259.1 252.4Q263.7 248.8 268.2 252.4Q272.8 256 277.3 252.4Q281.9 248.8 286.4 252.4Q291 256 295.5 252.4Q300 248.8 304.5 252.4Q309.1 256 313.6 252.4Q318.2 248.8 322.7 252.4Q327.3 256 331.8 252.4Q336.4 248.8 340.9 252.4Q345.5 256 350 252.4" stroke="#4a3996" stroke-width="2.1" opacity=".65"/><path d="M250 246.8Q254.6 250.4 259.1 246.8Q263.7 243.2 268.2 246.8Q272.8 250.4 277.3 246.8Q281.9 243.2 286.4 246.8Q291 250.4 295.5 246.8Q300 243.2 304.5 246.8Q309.1 250.4 313.6 246.8Q318.2 243.2 322.7 246.8Q327.3 250.4 331.8 246.8Q336.4 243.2 340.9 246.8Q345.5 250.4 350 246.8" stroke="#4a3996" stroke-width="2.1" opacity=".65"/><ellipse cx="300" cy="268" rx="46" ry="26" fill="url(#brainShade)" stroke="none"/></g></g></g>
+<g class="coral" style="transform-origin:500px 290px"><g class="sway" data-d="6.4"><g fill="none" stroke-linecap="round"><path d="M500 292Q516.2 266.8 563.1 246.2" stroke="#33b894" stroke-width="2.4"/><path d="M500 292Q519.3 256.3 567.8 227.1" stroke="#33b894" stroke-width="2.4"/><path d="M500 292Q511.8 260.2 546.1 234.2" stroke="#33b894" stroke-width="2.4"/><path d="M500 292Q507.6 262.2 532.4 237.8" stroke="#33b894" stroke-width="2.4"/><path d="M500 292Q509.3 248.6 533.8 213" stroke="#33b894" stroke-width="2.4"/><path d="M500 292Q506.7 243.9 524.1 204.5" stroke="#33b894" stroke-width="2.4"/><path d="M500 292Q501.8 255.6 509 225.8" stroke="#33b894" stroke-width="2.4"/><path d="M500 292Q499.4 254.5 500 223.9" stroke="#33b894" stroke-width="2.4"/><path d="M500 292Q495.7 242 487.7 201.1" stroke="#33b894" stroke-width="2.4"/><path d="M500 292Q492.8 247.3 477.6 210.7" stroke="#33b894" stroke-width="2.4"/><path d="M500 292Q493.2 260.3 475.4 234.4" stroke="#33b894" stroke-width="2.4"/><path d="M500 292Q488.7 256.3 461.2 227.1" stroke="#33b894" stroke-width="2.4"/><path d="M500 292Q482 251.6 441.4 218.5" stroke="#33b894" stroke-width="2.4"/><path d="M500 292Q484.6 263 444.9 239.3" stroke="#33b894" stroke-width="2.4"/><path d="M500 292Q487.6 271.8 449.5 255.3" stroke="#33b894" stroke-width="2.4"/><path d="M524.3 274Q523 269.9 521.7 270.9Q520.2 267 518.7 268.1Q517 264.4 515.4 265.7Q513.6 262.3 511.8 263.9Q509.9 260.7 508 262.5Q506 259.6 504 261.7Q502 259 500 261.4Q498 259 496 261.7Q494 259.6 492 262.5Q490.1 260.7 488.2 263.9Q486.4 262.3 484.6 265.7Q483 264.4 481.3 268.1Q479.8 267 478.3 270.9Q477 269.9 475.7 274" stroke="#7fe3c6" stroke-width="1.3" opacity=".75"/><path d="M537.2 264.4Q535.2 259.5 533.2 259.6Q531 254.9 528.7 255.3Q526.1 251 523.6 251.7Q520.8 247.8 518.1 248.9Q515.2 245.3 512.2 246.8Q509.2 243.6 506.2 245.5Q503.1 242.8 500 245.1Q496.9 242.8 493.8 245.5Q490.8 243.6 487.8 246.8Q484.8 245.3 481.9 248.9Q479.2 247.8 476.4 251.7Q473.9 251 471.3 255.3Q469 254.9 466.8 259.6Q464.8 259.5 462.8 264.4" stroke="#7fe3c6" stroke-width="1.3" opacity=".75"/><path d="M550.2 254.8Q547.5 249.1 544.8 248.3Q541.7 242.9 538.7 242.6Q535.2 237.6 531.8 237.7Q528.1 233.3 524.4 233.8Q520.4 229.9 516.5 231Q512.4 227.7 508.3 229.3Q504.2 226.5 500 228.8Q495.8 226.5 491.7 229.3Q487.6 227.7 483.5 231Q479.6 229.9 475.6 233.8Q471.9 233.3 468.2 237.7Q464.8 237.6 461.3 242.6Q458.3 242.9 455.2 248.3Q452.5 249.1 449.8 254.8" stroke="#7fe3c6" stroke-width="1.3" opacity=".75"/><path d="M561.5 246.4Q558.2 239.9 554.9 238.4Q551.2 232.4 547.4 231.4Q543.2 225.9 539 225.5Q534.4 220.6 529.9 220.7Q525 216.5 520.2 217.3Q515.2 213.7 510.2 215.2Q505.1 212.3 500 214.5Q494.9 212.3 489.8 215.2Q484.8 213.7 479.8 217.3Q475 216.5 470.1 220.7Q465.6 220.6 461 225.5Q456.8 225.9 452.6 231.4Q448.8 232.4 445.1 238.4Q441.8 239.9 438.5 246.4" stroke="#7fe3c6" stroke-width="1.3" opacity=".75"/><path d="M500 292L500 280" stroke="#33b894" stroke-width="7"/></g></g></g>
+<g class="coral" style="transform-origin:700px 290px"><g class="sway" data-d="7.4"><path d="M664.5 292L666.5 252Q674 246 681.5 252L683.5 292Z" fill="url(#tubeG)"/><ellipse cx="674" cy="252" rx="7.5" ry="3" fill="#5a2310"/><ellipse cx="674" cy="252" rx="7.5" ry="3" fill="none" stroke="#ffb98a" stroke-width="1.6"/><path d="M670.2 256L670.2 290" stroke="#ffd2b0" stroke-width="2" opacity=".5" stroke-linecap="round"/><path d="M681 292L683 228Q692 222 701 228L703 292Z" fill="url(#tubeG)"/><ellipse cx="692" cy="228" rx="9" ry="3.6" fill="#5a2310"/><ellipse cx="692" cy="228" rx="9" ry="3.6" fill="none" stroke="#ffb98a" stroke-width="1.6"/><path d="M687.5 232L687.5 290" stroke="#ffd2b0" stroke-width="2" opacity=".5" stroke-linecap="round"/><path d="M704 292L706 240Q714 234 722 240L724 292Z" fill="url(#tubeG)"/><ellipse cx="714" cy="240" rx="8" ry="3.2" fill="#5a2310"/><ellipse cx="714" cy="240" rx="8" ry="3.2" fill="none" stroke="#ffb98a" stroke-width="1.6"/><path d="M710 244L710 290" stroke="#ffd2b0" stroke-width="2" opacity=".5" stroke-linecap="round"/><path d="M723.5 292L725.5 258Q732 252 738.5 258L740.5 292Z" fill="url(#tubeG)"/><ellipse cx="732" cy="258" rx="6.5" ry="2.6" fill="#5a2310"/><ellipse cx="732" cy="258" rx="6.5" ry="2.6" fill="none" stroke="#ffb98a" stroke-width="1.6"/><path d="M728.8 262L728.8 290" stroke="#ffd2b0" stroke-width="2" opacity=".5" stroke-linecap="round"/><path d="M652.5 292L654.5 266Q660 260 665.5 266L667.5 292Z" fill="url(#tubeG)"/><ellipse cx="660" cy="266" rx="5.5" ry="2.2" fill="#5a2310"/><ellipse cx="660" cy="266" rx="5.5" ry="2.2" fill="none" stroke="#ffb98a" stroke-width="1.6"/><path d="M657.2 270L657.2 290" stroke="#ffd2b0" stroke-width="2" opacity=".5" stroke-linecap="round"/></g></g>
+<g class="coral" style="transform-origin:900px 290px"><g><path d="M882 292C882 280 918 280 918 292Z" fill="#3b4f8a"/><g><path d="M885 284Q863.2 258.6 849.4 233.2" stroke="url(#anemG)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="849.4" cy="233.2" r="3.1" fill="#d9e4ff" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="-3 885 286;3 885 286;-3 885 286" dur="6.2s" begin="-2.5s" repeatCount="indefinite"/></g><g><path d="M886.9 284Q870.6 262.4 861.3 240.7" stroke="url(#anemG)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="861.3" cy="240.7" r="3.1" fill="#d9e4ff" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="-3 886.9 286;3 886.9 286;-3 886.9 286" dur="5.4s" begin="-0.6s" repeatCount="indefinite"/></g><g><path d="M888.8 284Q878.6 269.5 874.5 255" stroke="url(#anemG)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="874.5" cy="255" r="3.1" fill="#d9e4ff" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="-3 888.8 286;3 888.8 286;-3 888.8 286" dur="3.8s" begin="-1.4s" repeatCount="indefinite"/></g><g><path d="M890.6 284Q881.7 268 877.8 252.1" stroke="url(#anemG)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="877.8" cy="252.1" r="3.1" fill="#d9e4ff" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="-3 890.6 286;3 890.6 286;-3 890.6 286" dur="6.2s" begin="-3.6s" repeatCount="indefinite"/></g><g><path d="M892.5 284Q882.5 258.5 876.4 233" stroke="url(#anemG)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="876.4" cy="233" r="3.1" fill="#d9e4ff" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="-3 892.5 286;3 892.5 286;-3 892.5 286" dur="3.8s" begin="-1.3s" repeatCount="indefinite"/></g><g><path d="M894.4 284Q885.9 254 880.4 224" stroke="url(#anemG)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="880.4" cy="224" r="3.1" fill="#d9e4ff" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="-3 894.4 286;3 894.4 286;-3 894.4 286" dur="3.8s" begin="-2.9s" repeatCount="indefinite"/></g><g><path d="M896.2 284Q891.7 260.8 889.1 237.7" stroke="url(#anemG)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="889.1" cy="237.7" r="3.1" fill="#d9e4ff" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="-3 896.2 286;3 896.2 286;-3 896.2 286" dur="4.6s" begin="-2.8s" repeatCount="indefinite"/></g><g><path d="M898.1 284Q896.4 268.6 895.8 253.3" stroke="url(#anemG)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="895.8" cy="253.3" r="3.1" fill="#d9e4ff" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="-3 898.1 286;3 898.1 286;-3 898.1 286" dur="6.2s" begin="-3.8s" repeatCount="indefinite"/></g><g><path d="M900 284Q900 265.5 900 247" stroke="url(#anemG)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="900" cy="247" r="3.1" fill="#d9e4ff" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="-3 900 286;3 900 286;-3 900 286" dur="6.2s" begin="-0.6s" repeatCount="indefinite"/></g><g><path d="M901.9 284Q904.5 255.9 906.2 227.8" stroke="url(#anemG)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="906.2" cy="227.8" r="3.1" fill="#d9e4ff" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="-3 901.9 286;3 901.9 286;-3 901.9 286" dur="4.6s" begin="-0.2s" repeatCount="indefinite"/></g><g><path d="M903.8 284Q909.4 254.1 913 224.2" stroke="url(#anemG)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="913" cy="224.2" r="3.1" fill="#d9e4ff" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="-3 903.8 286;3 903.8 286;-3 903.8 286" dur="4.6s" begin="-2s" repeatCount="indefinite"/></g><g><path d="M905.6 284Q912.1 262.9 915.5 241.7" stroke="url(#anemG)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="915.5" cy="241.7" r="3.1" fill="#d9e4ff" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="-3 905.6 286;3 905.6 286;-3 905.6 286" dur="3.8s" begin="-3.1s" repeatCount="indefinite"/></g><g><path d="M907.5 284Q914 269.6 916.5 255.3" stroke="url(#anemG)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="916.5" cy="255.3" r="3.1" fill="#d9e4ff" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="-3 907.5 286;3 907.5 286;-3 907.5 286" dur="6.2s" begin="-3.2s" repeatCount="indefinite"/></g><g><path d="M909.4 284Q919.3 265.4 924.3 246.8" stroke="url(#anemG)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="924.3" cy="246.8" r="3.1" fill="#d9e4ff" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="-3 909.4 286;3 909.4 286;-3 909.4 286" dur="3.8s" begin="-3.7s" repeatCount="indefinite"/></g><g><path d="M911.2 284Q927.2 257.7 937.2 231.3" stroke="url(#anemG)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="937.2" cy="231.3" r="3.1" fill="#d9e4ff" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="-3 911.2 286;3 911.2 286;-3 911.2 286" dur="4.6s" begin="-2.7s" repeatCount="indefinite"/></g><g><path d="M913.1 284Q931.6 258.7 943 233.5" stroke="url(#anemG)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="943" cy="233.5" r="3.1" fill="#d9e4ff" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="-3 913.1 286;3 913.1 286;-3 913.1 286" dur="6.2s" begin="-3.6s" repeatCount="indefinite"/></g><g><path d="M915 284Q930.5 267.6 938 251.2" stroke="url(#anemG)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="938" cy="251.2" r="3.1" fill="#d9e4ff" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="-3 915 286;3 915 286;-3 915 286" dur="5.4s" begin="-3.6s" repeatCount="indefinite"/></g></g></g>
+<g id="fishes">
+<g class="fish" data-cx="500" data-cy="118" data-ax="360" data-ay="34" data-w="0.28" data-p="0" data-s="1.15"><use href="#clown"/></g>
+<g class="fish" data-cx="470" data-cy="150" data-ax="300" data-ay="30" data-w="-0.36" data-p="2.1" data-s=".78"><use href="#clown"/></g>
+<g class="fish" data-cx="520" data-cy="90" data-ax="400" data-ay="26" data-w="0.2" data-p="4.2" data-s="1"><use href="#tang"/></g>
+</g>
+
+          <rect id="dim" width="1000" height="320" fill="#030709" opacity=".5" pointer-events="none"/>
+        </g>
+      </svg>
+
+      <div class="panel">
+        <div class="controls">
+          <button id="play" type="button" class="btn solid sm">Reproduzir dia</button>
+          <input id="time" type="range" min="0" max="1439" step="1" value="720" aria-label="Horário do dia">
+          <output class="clock" id="clock">12:00</output>
+        </div>
+
+        <svg id="chart" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true">
+          <g class="grid-lines"><path d="M0 20H1000M0 100H1000M0 170H1000"/><path d="M0 0V180M250 0V180M500 0V180M750 0V180M1000 0V180"/></g>
+          <g id="curves"></g>
+          <line id="playhead" x1="500" x2="500" y1="0" y2="180"/>
+        </svg>
+        <div class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:59</span></div>
+
+        <div class="channels">
+          <div style="--c:#5ea8ff"><i></i>Canal 1<b class="ch-val">0%</b></div>
+          <div style="--c:#f2f4ec"><i></i>Canal 2<b class="ch-val">0%</b></div>
+          <div style="--c:#a58bff"><i></i>Canal 3<b class="ch-val">0%</b></div>
+          <div style="--c:#ffbd5e"><i></i>Canal 4<b class="ch-val">0%</b></div>
+          <div style="--c:#6ff0c8"><i></i>Canal 5<b class="ch-val">0%</b></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Aparência ilustrativa. A demonstração não controla nenhuma luminária nem prevê a resposta biológica dos corais.</p>
+  </div>
+</section>
+
+<!-- TELAS -->
+<section id="telas" class="block">
+  <div class="wrap">
+    <p class="eyebrow reveal">Telas</p>
+    <h2 class="reveal">Em português, inglês<br><span class="grad">e espanhol.</span></h2>
+    <p class="sub reveal">O idioma segue o do dispositivo. Troque quando quiser, a preferência fica salva.</p>
+    <div class="shots">
+      <figure class="shot reveal">
+        <div class="frame phone-frame"><img src="img/recife-celular.webp" alt="Tela do Lume no celular com o recife" loading="lazy"></div>
+        <figcaption>Recife com prévia do dia</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <div class="frame"><img src="img/previa-wifi.webp" alt="Tela de busca e configuração Wi-Fi da controladora" loading="lazy"></div>
+        <figcaption>Busca e configuração Wi-Fi (controladora de exemplo)</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- PASSOS -->
+<section class="block steps-sec">
+  <div class="wrap">
+    <p class="eyebrow reveal">Como começar</p>
+    <h2 class="reveal">Três passos,<br><span class="grad">cinco minutos.</span></h2>
+    <ol class="steps">
+      <li class="reveal"><span class="n">1</span><h3>Instale</h3><p>Baixe o ZIP do Windows ou o APK do Android. Sem instalador complicado.</p></li>
+      <li class="reveal"><span class="n">2</span><h3>Encontre a controladora</h3><p>Conecte na rede Wi-Fi da luminária e use Buscar na rede. O Lume acha o aparelho.</p></li>
+      <li class="reveal"><span class="n">3</span><h3>Envie o perfil</h3><p>Monte a curva, confira no recife e grave. O Lume faz uma cópia antes de enviar.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section id="baixar" class="block">
+  <div class="wrap">
+    <p class="eyebrow reveal">Baixar</p>
+    <h2 class="reveal">Grátis para sempre.<br><span class="grad">Escolha a sua versão.</span></h2>
+    <p class="sub reveal">Versões em prévia de desenvolvimento. Confira a <a href="https://github.com/eifoxy/lume/blob/main/docs/COMPATIBILIDADE.md">matriz de compatibilidade</a> antes de gravar na sua controladora.</p>
+    <div class="dl-grid">
+      <article class="dl reveal">
+        <p class="plat">Windows x64</p><p class="ver">0.8.0</p>
+        <p class="desc">ZIP completo com .NET incluído. Extraia tudo e abra Lume.exe.</p>
+        <a class="btn solid" href="https://github.com/eifoxy/lume/releases/download/windows-v0.8.0/Lume-Windows-0.8.0-win-x64.zip">Baixar ZIP <svg class="ic"><use href="#i-down"/></svg></a>
+        <a class="alt-link" href="https://github.com/eifoxy/lume/releases/download/windows-v0.8.0/Lume-Windows-0.8.0-portable.zip">ZIP leve (exige .NET Desktop Runtime 8)</a>
+      </article>
+      <article class="dl reveal">
+        <p class="plat">Android 8+</p><p class="ver">1.4.0</p>
+        <p class="desc">Baixe o APK no telefone e abra pelo gerenciador de arquivos.</p>
+        <a class="btn solid" href="https://github.com/eifoxy/lume/releases/download/android-v1.4.0/Lume-Android-1.4.0.apk">Baixar APK <svg class="ic"><use href="#i-down"/></svg></a>
+        <a class="alt-link" href="https://github.com/eifoxy/lume/blob/main/docs/INSTALACAO-ANDROID.md">Guia de instalação</a>
+      </article>
+      <article class="dl soon reveal">
+        <p class="plat">iPhone e iPad</p><p class="ver">0.2.0 prévia</p>
+        <p class="desc">Em desenvolvimento. Ainda sem assinatura Apple, então não dá para instalar pelo download.</p>
+        <a class="btn ghost" href="https://github.com/eifoxy/lume/blob/main/docs/INSTALACAO-IOS.md">Ver situação <svg class="ic"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+    <p class="note">Guias: <a href="https://github.com/eifoxy/lume/blob/main/docs/INSTALACAO-WINDOWS.md">Windows</a>, <a href="https://github.com/eifoxy/lume/blob/main/docs/WIFI.md">Configurar Wi-Fi</a>, <a href="https://github.com/eifoxy/lume/blob/main/docs/QR.md">QR</a> e <a href="https://github.com/eifoxy/lume/releases">todas as versões com checksums</a>.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="block">
+  <div class="wrap narrow">
+    <p class="eyebrow reveal">Dúvidas</p>
+    <h2 class="reveal">Perguntas<br><span class="grad">frequentes.</span></h2>
+    <div class="faq">
+      <details class="reveal"><summary>Quais controladoras funcionam?</summary><p>As compatíveis com TC420 e com o protocolo Wi-Fi do Pled V2.2. A lista real e o que já foi testado ficam na matriz de compatibilidade do repositório.</p></details>
+      <details class="reveal"><summary>Preciso de conta ou internet?</summary><p>Não. O editor funciona offline e a comunicação com o aparelho usa a rede local, ou USB no Windows.</p></details>
+      <details class="reveal"><summary>É seguro gravar na minha controladora?</summary><p>O Lume guarda uma cópia local antes de cada envio e pede confirmação para substituir a memória. Ainda assim, é uma prévia em desenvolvimento: leia a matriz de compatibilidade antes de usar.</p></details>
+      <details class="reveal"><summary>Quem faz o Lume?</summary><p>É um projeto pessoal, independente e sem fins lucrativos, feito com vibe coding e ampla assistência de IA, guiado pelo retorno de um usuário com o aparelho real.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="#top"><span class="mark"></span><span>lume</span></a>
+      <p>Projeto pessoal, independente, gratuito e de código aberto, sob licença MIT. Não é afiliado nem endossado por fabricantes de controladoras. Nomes como TC420 e Pled indicam apenas compatibilidade.</p>
+      <p>Modelos 3D: peixes de Quaternius e corais de MiniPoly, ambos em domínio público (CC0), obtidos no Poly Pizza. Cena feita com Three.js (MIT).</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/eifoxy/lume">GitHub</a>
+      <a href="https://github.com/eifoxy/lume/releases">Versões</a>
+      <a href="https://github.com/eifoxy/lume/blob/main/CHANGELOG.pt-BR.md">Changelog</a>
+      <a href="https://github.com/eifoxy/lume/blob/main/LICENSE">Licença</a>
+    </div>
+  </div>
+</footer>
+
+<script src="scene.bundle.js" defer></script>
+<script src="script.js"></script>
+</body>
+</html>

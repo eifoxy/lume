@@ -41,3 +41,6 @@ wifi-scan-results.txt
 *.xcuserstate
 *.ipa
 *.pdb
+
+# modelos 3D originais (pesados), so os otimizados vao em site/models
+modelos-originais/
