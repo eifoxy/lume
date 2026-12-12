@@ -410,7 +410,7 @@ function frame(time, dt) {
 }
 
 // limite de 60 quadros por segundo e resolução dinâmica: se o aparelho sofre, a cena baixa a nitidez
-let last = performance.now(), running = true, acc = 0, slow = 0, fast = 0, frames = 0;
+let last = performance.now(), running = true, acc = 0, slow = 0, fast = 0, frames = 0, lowRes = 0;
 const STEP_FULL = 1000 / 58, STEP_COVERED = 1000 / 30;
 function loop(now) {
   if (!running) return;
@@ -423,6 +423,16 @@ function loop(now) {
   const cost = performance.now() - t0;
   frames++;
   if (cost > 9 || elapsed > 26) { slow++; fast = 0; } else if (cost < 4 && elapsed < 20) { fast++; slow = 0; } else { slow = 0; fast = 0; }
+  if (dpr <= 0.7 && (cost > 9 || elapsed > 40)) lowRes++; else if (cost < 6) lowRes = 0;
+  if (lowRes >= 90) {
+    // mesmo na menor resolucao o aparelho nao acompanha: desliga a cena e lembra a escolha
+    running = false;
+    document.documentElement.classList.add("lite", "no-webgl");
+    document.documentElement.classList.remove("webgl-ready");
+    try { localStorage.setItem("lume-lite", "auto"); } catch (e) {}
+    window.dispatchEvent(new Event("lume-lite-auto"));
+    return;
+  }
   if (slow >= 20 && dpr > 0.7) { dpr = Math.max(0.7, dpr - 0.2); renderer.setPixelRatio(dpr); resize(); slow = 0; }
   else if (fast >= 240 && dpr < maxDpr) { dpr = Math.min(maxDpr, dpr + 0.15); renderer.setPixelRatio(dpr); resize(); fast = 0; }
 }

@@ -326,11 +326,23 @@
       <a href="https://github.com/eifoxy/lume/releases">Versões</a>
       <a href="https://github.com/eifoxy/lume/blob/main/CHANGELOG.pt-BR.md">Changelog</a>
       <a href="https://github.com/eifoxy/lume/blob/main/LICENSE">Licença</a>
+      <button type="button" class="lite-btn" id="liteBtn" aria-pressed="false">Modo leve</button>
     </div>
   </div>
 </footer>
 
-<script src="scene.bundle.js" defer></script>
+<script>
+(function () {
+  var d = document.documentElement, pref = null, nav = navigator;
+  try { pref = localStorage.getItem("lume-lite"); } catch (e) {}
+  var weak = (nav.deviceMemory && nav.deviceMemory <= 2) || (nav.hardwareConcurrency && nav.hardwareConcurrency <= 2) ||
+    (nav.connection && nav.connection.saveData);
+  var lite = pref === "1" || pref === "auto" || (pref !== "0" && weak);
+  window.lumeLite = lite;
+  if (lite) { d.classList.add("lite", "no-webgl"); return; }
+  var s = document.createElement("script"); s.src = "scene.bundle.js"; document.body.appendChild(s);
+})();
+</script>
 <script src="script.js"></script>
 </body>
 </html>

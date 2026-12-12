@@ -174,3 +174,22 @@
     t.style.setProperty("--my", e.clientY - r.top + "px");
   }));
 })();
+
+/* modo leve: sem cena 3D, so o fundo simples. Guarda a escolha neste aparelho */
+(function () {
+  var btn = document.getElementById("liteBtn");
+  if (!btn) return;
+  function label() {
+    var on = document.documentElement.classList.contains("lite");
+    btn.textContent = on ? "Ativar cena 3D" : "Modo leve";
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.title = on ? "Voltar a mostrar o recife em 3D" : "Desliga a cena 3D para o site rodar mais leve";
+  }
+  label();
+  btn.addEventListener("click", function () {
+    var on = document.documentElement.classList.contains("lite");
+    try { localStorage.setItem("lume-lite", on ? "0" : "1"); } catch (e) {}
+    location.reload();
+  });
+  window.addEventListener("lume-lite-auto", label);
+})();

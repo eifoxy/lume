@@ -249,3 +249,7 @@ details p { margin: 0 0 22px; color: var(--muted); }
   .js .reveal { opacity: 1; transform: none; }
   .mini-curves path { stroke-dashoffset: 0; }
 }
+
+.lite-btn { font: inherit; color: var(--mint); background: transparent; border: 1px solid rgba(111, 240, 200, .35); border-radius: 999px; padding: 6px 14px; cursor: pointer; text-align: left; width: fit-content; }
+.lite-btn:hover, .lite-btn:focus-visible { background: rgba(111, 240, 200, .1); }
+.lite .glow { display: none; }
